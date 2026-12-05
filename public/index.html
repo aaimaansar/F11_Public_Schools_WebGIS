@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-11 Public Schools Web GIS | Islamabad</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-7 9.2v4L12 20l7-3.8v-4L12 16l-7-3.8z"/></svg>
+            </span>
+            <div>
+                <h1>F-11 Public Schools</h1>
+                <p>Dynamic Web GIS of public-sector schools and colleges in sector F-11, Islamabad</p>
+            </div>
+        </div>
+        <button id="toggleSidebar" class="icon-btn" title="Show or hide the panel" aria-label="Show or hide the panel">&#9776;</button>
+    </header>
+
+    <main class="layout">
+        <aside id="sidebar" class="sidebar">
+            <section class="stats" id="stats">
+                <div class="stat"><span class="num" id="statTotal">-</span><span class="lbl">Institutions</span></div>
+                <div class="stat"><span class="num" id="statGirls">-</span><span class="lbl">Girls</span></div>
+                <div class="stat"><span class="num" id="statBoys">-</span><span class="lbl">Boys</span></div>
+                <div class="stat"><span class="num" id="statArea">-</span><span class="lbl">km&sup2; area</span></div>
+            </section>
+
+            <section class="card">
+                <h2>Search and filter</h2>
+                <label for="search" class="sr-only">Search by name or address</label>
+                <input type="search" id="search" placeholder="Search name or address, e.g. Model College">
+                <div class="filters">
+                    <label>Gender
+                        <select id="gender"><option value="">All</option></select>
+                    </label>
+                    <label>Category
+                        <select id="category"><option value="">All</option></select>
+                    </label>
+                    <label>Sub-sector
+                        <select id="subSector"><option value="">All</option></select>
+                    </label>
+                </div>
+                <button id="resetBtn" class="btn ghost">Reset filters</button>
+            </section>
+
+            <section class="card">
+                <h2>Spatial tools</h2>
+                <p class="hint">Choose a tool, then click anywhere on the map.</p>
+                <div class="tools" role="radiogroup" aria-label="Spatial tool">
+                    <label class="tool"><input type="radio" name="tool" value="none" checked> Off</label>
+                    <label class="tool"><input type="radio" name="tool" value="nearest"> Nearest schools</label>
+                    <label class="tool"><input type="radio" name="tool" value="within"> Within radius</label>
+                </div>
+                <div id="radiusBox" class="radius hidden">
+                    <label for="radius">Radius: <b id="radiusValue">500</b> m</label>
+                    <input type="range" id="radius" min="100" max="2000" step="100" value="500">
+                </div>
+                <div id="toolResult" class="tool-result hidden"></div>
+            </section>
+
+            <section class="card list-card">
+                <h2>Schools <span class="badge" id="listCount">0</span></h2>
+                <ul id="schoolList" class="school-list"></ul>
+            </section>
+
+            <footer class="credits">
+                Aaima Ansar (FA23-BRG-005) &middot; Web GIS Assignment 3<br>
+                Data: FDE, &copy; OpenStreetMap contributors
+            </footer>
+        </aside>
+
+        <div id="map" class="map" aria-label="Map of public schools in F-11"></div>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

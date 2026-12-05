@@ -1,0 +1,16 @@
+{
+  "name": "f11-public-schools-webgis",
+  "version": "1.0.0",
+  "description": "Dynamic Web GIS of public-sector schools in sector F-11, Islamabad (PostgreSQL/PostGIS, Node.js, Express, Leaflet)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Aaima Ansar",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
