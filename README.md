@@ -5,7 +5,8 @@ Aaima Ansar (FA23-BRG-005)
 Department of Remote Sensing and GIS, COMSATS University Islamabad
 
 A dynamic Web GIS of the public-sector schools and colleges in sector F-11, Islamabad.
-The data is stored in PostgreSQL with PostGIS, served by a Node.js / Express API and shown on a Leaflet map.
+The data is stored in PostgreSQL with PostGIS, served by a Node.js / Express API and shown on a Leaflet map
+with a purple and lavender interface.
 
 ![Home page](screenshots/w01_home.jpg)
 
